@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Studio Admin — SP3CTIX</title>
+  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/admin.css">
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="mast"><div class="wrap admin-header"><a class="brand" href="./"><img src="assets/images/mark.svg" width="31" height="31" alt="">SP3CTIX</a><a href="./">View portfolio ↗</a></div></header>
+  <main class="wrap studio">
+    <h1>STUDIO ADMIN<span>.</span></h1>
+    <details class="session" id="session">
+      <summary id="connection">Connect to GitHub to publish</summary>
+      <form id="connect">
+        <label>GitHub token <input name="token" type="password" autocomplete="off" required></label>
+        <button type="submit" class="button button-ink">Connect</button>
+      </form>
+      <p>Use a token with Contents read and write access to <strong>SP3CTIX/SP3CTIX.github.io</strong>. The token stays in this tab until you disconnect or close it.</p>
+      <button type="button" class="text-button" id="disconnect" hidden>Disconnect</button>
+    </details>
+    <div class="action-bar"><p id="status" role="status">Loading portfolio…</p><div><button id="export" type="button" class="admin-button" disabled>Export draft</button><button id="reset" type="button" class="admin-button" disabled>Reset draft</button><button id="publish" type="button" class="button button-ink" disabled>Publish to main</button></div></div>
+    <div class="admin-layout">
+      <fieldset class="editor" id="editor" disabled aria-label="Portfolio editor">
+        <details open><summary>Projects</summary><p class="hint">Add covers, galleries and MP4 clips. For hosted work, add an external project or reel link.</p><div id="project-fields"></div><button type="button" class="admin-button" id="add-project">+ Add project</button></details>
+        <details><summary>Profile &amp; contact</summary><div class="fields" id="profile-fields"></div></details>
+        <details><summary>CV, experience &amp; education</summary><div class="fields" id="cv-fields"></div><div id="career-fields"></div></details>
+      </fieldset>
+      <section class="preview" aria-label="Live preview"><h2>LIVE PREVIEW</h2><iframe id="preview" title="Live portfolio preview"></iframe></section>
+    </div>
+  </main>
+</body>
+</html>

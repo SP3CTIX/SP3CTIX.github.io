@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171613">
+  <meta name="description" content="Mohamad Shbaro, freelance graphic designer in Lebanon. Graphic design, photography and motion as SP3CTIX.">
+  <title>SP3CTIX — Design &amp; Image</title>
+  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/display-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/js/cv-export.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast" id="top">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="SP3CTIX home"><img src="assets/images/mark.svg" width="31" height="31" alt=""><span data-profile="name">SP3CTIX</span></a>
+      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <button class="button button-outline mast-cv" data-cv>Download CV <span aria-hidden="true">↓</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="wrap intro-layout">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span><span data-profile="kicker">Independent graphic designer</span></p>
+          <h1 id="hero-title"><span data-profile="headline">DESIGN WITH</span><em data-profile="accent">A WILD SIDE.</em></h1>
+          <p class="intro-description" data-profile="intro">I’m Mohamad Shbaro, a freelance graphic designer in Lebanon working across print, photography and motion.</p>
+          <a class="button button-orange" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="pinboard" aria-hidden="true">
+          <div class="board-grid"></div>
+          <div class="color-print"><img src="assets/images/mark.svg" alt=""><span>SP3CTIX<br>DESIGN &amp; IMAGE</span></div>
+          <figure class="fox-print"><img src="assets/images/fox.webp" width="1040" height="800" fetchpriority="high" alt=""><figcaption><span>VISUAL FIELD NOTES</span><span>VULPES VULPES</span></figcaption></figure>
+          <div class="grid-note"><span>FORM.<br>COLOUR.<br>INSTINCT.</span><b>✳</b></div>
+          <div class="swatches"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+    <div class="disciplines" aria-label="Disciplines"><div class="wrap"><span>Visual identity</span><b aria-hidden="true">✳</b><span>Poster design</span><b aria-hidden="true">✳</b><span>Photography</span><b aria-hidden="true">✳</b><span>Video editing</span></div></div>
+    <section id="work" class="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="work-head">
+          <div><p class="eyebrow">THE PINBOARD</p><h2 id="work-title">SELECTED WORK<span>.</span></h2></div>
+          <div id="filters" class="filters" role="group" aria-label="Filter projects"></div>
+        </div>
+        <div id="projects" class="projects" aria-live="polite"><p>Loading projects…</p></div>
+        <a class="text-button work-link" id="work-link" hidden></a>
+      </div>
+    </section>
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <div><p class="eyebrow">ABOUT THE DESIGNER</p><h2 id="about-title" data-profile="aboutTitle">FROM ARTBOARD<br>TO FINAL FRAME.</h2></div>
+        <div><p class="about-bio" data-profile="bio">I’m an independent graphic designer working across print, digital, photography and video. As a freelancer, I take projects from the first visual direction through to finished artwork.</p><ul id="skills" class="skills"></ul><button class="text-button" data-cv>Get my CV <span aria-hidden="true">↓</span></button></div>
+      </div>
+    </section>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner"><div><p class="eyebrow">FREELANCE &amp; COLLABORATIONS</p><h2 id="contact-title">LET’S MAKE<br>SOMETHING<span>.</span></h2></div><a id="contact-link" class="button button-ink" href="mailto:mohamadchbaro.0123@gmail.com">Email me <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><img src="assets/images/mark.svg" width="24" height="24" alt=""><span data-profile="name">SP3CTIX</span></a><div><a href="credits.html">Image credits</a><a href="admin.html">Admin</a><a href="#top">Back to top ↑</a></div></div></footer>
+  <dialog id="project-dialog" aria-labelledby="project-title"><button class="dialog-close" data-close aria-label="Close project">×</button><div id="project-detail"></div></dialog>
+  <dialog id="cv-dialog" class="cv-dialog" aria-labelledby="cv-title">
+    <button class="dialog-close" data-close aria-label="Close CV options">×</button>
+    <p class="eyebrow">RÉSUMÉ</p><h2 id="cv-title">DOWNLOAD CV<span>.</span></h2>
+    <p id="cv-description">Choose a format and the sections you want to include.</p>
+    <p id="official-cv" hidden><a class="button button-ink" download>Download original PDF ↓</a></p>
+    <form id="cv-form">
+      <fieldset><legend>Sections</legend><div id="cv-sections"></div></fieldset>
+      <label class="cv-format">Format <select name="format"><option value="pdf">PDF (.pdf)</option><option value="docx">Word (.docx)</option><option value="txt">Text (.txt)</option></select></label>
+      <button class="button button-ink" type="submit">Download <span aria-hidden="true">↓</span></button>
+      <p id="cv-status" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>

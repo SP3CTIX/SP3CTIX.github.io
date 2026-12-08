@@ -1,0 +1,70 @@
+{
+  "profile": {
+    "name": "SP3CTIX",
+    "kicker": "Independent graphic designer",
+    "headline": "DESIGN WITH",
+    "accent": "A WILD SIDE.",
+    "intro": "I’m Mohamad Shbaro, a freelance graphic designer in Lebanon working across print, photography and motion.",
+    "aboutTitle": "FROM ARTBOARD\nTO FINAL FRAME.",
+    "bio": "I’ve worked as a freelance graphic designer since 2019, with design roles at Upscale and Maliks. My practice ranges from posters and digital art to photography, video editing and motion graphics.",
+    "email": "mohamadchbaro.0123@gmail.com",
+    "contactUrl": "https://www.instagram.com/itsmoment.lb/",
+    "contactLabel": "Photography on Instagram",
+    "skills": ["Photoshop", "Illustrator", "InDesign", "Premiere Pro", "After Effects", "Figma", "Adobe XD", "Procreate", "CapCut", "Photography", "Digital art"]
+  },
+  "projects": [
+    {
+      "id": "after-hours",
+      "title": "After Hours",
+      "category": "Design",
+      "discipline": "Poster design / Art direction",
+      "study": true,
+      "description": "An editorial poster study for an imagined late-night music programme. Oversized lettering and concentric rings translate the feel of a record into a two-ink composition.",
+      "cover": "assets/images/after-hours.webp",
+      "alt": "Black and orange After Hours poster with oversized lettering and concentric rings",
+      "media": [],
+      "link": ""
+    },
+    {
+      "id": "concrete-light",
+      "title": "Concrete Light",
+      "category": "Photography",
+      "discipline": "Photography / Image treatment",
+      "study": true,
+      "description": "A layout and tonal treatment study using an architectural photograph by Marc Cordeau. The strong crop makes the building’s lines and shadows the subject of the frame.",
+      "cover": "assets/images/concrete.webp",
+      "alt": "Black and white photograph of angular concrete architecture",
+      "media": [],
+      "link": "https://unsplash.com/photos/geometric-concrete-structure-with-glass-windows-Z3MsCdxNJg4/",
+      "linkLabel": "Original photograph"
+    },
+    {
+      "id": "between-frames",
+      "title": "Between Frames",
+      "category": "Motion",
+      "discipline": "Motion / Title design",
+      "study": true,
+      "description": "A short title study built around a slow push into a still photograph. Type enters in two beats, letting the fog and the shifting scale carry the rhythm.",
+      "cover": "assets/images/between-frames.webp",
+      "alt": "Between Frames title over a blue-toned mountain landscape",
+      "media": [{"type":"video", "src":"assets/images/between-frames.mp4", "alt":"Silent title study with a slow push into a foggy mountainside and the words Between Frames"}],
+      "link": ""
+    }
+  ],
+  "cv": {
+    "name": "Mohamad Shbaro",
+    "headline": "Freelance Graphic Designer · Lebanon",
+    "file": "",
+    "experience": [
+      {"title":"Freelance Graphic Designer", "organization":"", "period":"2019 – Present", "description":"Independent graphic design practice spanning print, digital art, photography and video editing."},
+      {"title":"Graphic Design Intern", "organization":"Upscale, Baabda", "period":"May 2026 – June 2026", "description":""},
+      {"title":"Graphic Design & Services", "organization":"Maliks, Beirut", "period":"May 2022 – July 2022", "description":""},
+      {"title":"Sales Associate", "organization":"Impress / DarMaher, Beirut", "period":"Summers 2018 – 2021", "description":""}
+    ],
+    "education": [
+      {"title":"Graphic Design", "organization":"Antonine University, Baabda", "period":"January 2025 – Present", "description":""},
+      {"title":"Baccalaureate", "organization":"Sainte Famille, Wadi Shahrour", "period":"August 2021", "description":""}
+    ],
+    "languages": ["Arabic (native)", "English (proficient)", "French (basic)"]
+  }
+}

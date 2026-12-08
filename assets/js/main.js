@@ -94,6 +94,8 @@
     insta: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>',
     link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
   };
   const SVC = {
     poster: '<rect x="5" y="2.5" width="14" height="19" rx="1"/><circle cx="12" cy="9" r="3"/><path d="M8 15.5h8M8 18.2h5"/>',
@@ -357,6 +359,43 @@
 
   setText("foot-copy", `© ${new Date().getFullYear()} ${fullName}`);
   $("#foot-credit").innerHTML = md(S.credit);
+
+  /* ---------------------------------------------------------------- theme */
+
+  // Light or dark. index.html already applied the saved choice (or the system's) before paint;
+  // this keeps the button, the browser colour and the system setting in step.
+  const THEME_KEY = "mo-theme";
+  const root = document.documentElement;
+  const themeBtn = $("#theme-btn");
+  const metaTheme = $('meta[name="theme-color"]');
+  const sysDark = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.getAttribute("data-theme") === "dark";
+  function applyTheme(t, { save = false, fade = false } = {}) {
+    if (fade && !reduce) {
+      root.classList.add("theme-fade");
+      clearTimeout(applyTheme.t);
+      applyTheme.t = setTimeout(() => root.classList.remove("theme-fade"), 450);
+    }
+    root.setAttribute("data-theme", t);
+    themeBtn.setAttribute("aria-pressed", String(t === "dark"));
+    themeBtn.title = t === "dark" ? "Turn the lights on" : "Turn the lights off";
+    metaTheme.setAttribute("content", t === "dark" ? "#11281F" : "#1E4A3F");
+    if (save)
+      try {
+        localStorage.setItem(THEME_KEY, t);
+      } catch {}
+  }
+  const toggleTheme = () => applyTheme(isDark() ? "light" : "dark", { save: true, fade: true });
+  applyTheme(isDark() ? "dark" : "light");
+  themeBtn.addEventListener("click", toggleTheme);
+  // Follow the system until the visitor picks a side.
+  sysDark.addEventListener?.("change", (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(THEME_KEY);
+    } catch {}
+    if (saved !== "dark" && saved !== "light") applyTheme(e.matches ? "dark" : "light", { fade: true });
+  });
 
   /* ----------------------------------------------------------------- desk */
 
@@ -635,6 +674,7 @@ ${link ? `<p><a class="btn btn-line" href="${esc(link)}" target="_blank" rel="no
       { group: "Actions", title: "Email me", hint: S.email, icon: I.mail, run: () => (closePalette(), (location.href = "mailto:" + S.email)) },
       { group: "Actions", title: "Copy my email address", icon: I.copy, run: () => (closePalette(), copy(S.email, "Email address copied")) },
     ] : []),
+    { group: "Actions", title: isDark() ? "Turn the lights on" : "Turn the lights off", hint: isDark() ? "Light mode" : "Dark mode", icon: isDark() ? I.sun : I.moon, run: () => (closePalette(), toggleTheme()) },
     { group: "Actions", title: "Tidy the desk", icon: I.tidy, run: () => (tidy(), goTo("#home")) },
     { group: "Actions", title: "Copy a link to this site", icon: I.link, run: () => (closePalette(), copy(location.origin + location.pathname, "Link copied")) },
     ...socials.map((s) => ({ group: "Links", title: s.handle || s.label, hint: s.label, icon: I.insta, run: () => openUrl(safeUrl(s.url)) })),

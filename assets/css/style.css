@@ -28,6 +28,12 @@
   --pen: #23308a; /* ballpoint blue for handwriting */
   --sticky: #ffdf5e;
   --tape: rgba(241, 233, 210, 0.84);
+  /* Surfaces inside the paper sheets (dark mode swaps these). */
+  --card: #fff;
+  --empty: #f6f5f0;
+  --postcard: #fbfaf5;
+  --hand-line: #cfccc1;
+  --media-bg: #e9e8e2;
 
   --font: "Jost", "Futura", "Century Gothic", "Segoe UI", system-ui, sans-serif;
   --hand: "Nanum Pen Script", "Segoe Print", "Bradley Hand", cursive;
@@ -109,7 +115,11 @@ kbd { font: 500 11px/1 var(--font); padding: 4px 6px; border-radius: 4px; border
   display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 12px; border-radius: 8px;
   color: var(--mat-ink); border: 1px solid var(--mat-line-2); transition: color 0.25s, border-color 0.25s;
 }
-.bar-k:hover { color: var(--paper); border-color: var(--mat-ink); }
+.bar-k:hover, .bar-theme:hover { color: var(--paper); border-color: var(--mat-ink); }
+.bar-theme { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; color: var(--mat-ink); border: 1px solid var(--mat-line-2); transition: color 0.25s, border-color 0.25s; }
+.bar-theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar-theme .i-sun, [data-theme="dark"] .bar-theme .i-moon { display: none; }
+[data-theme="dark"] .bar-theme .i-sun { display: block; }
 .bar-k svg, .bar-cv svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bar-cv {
   display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px 0 13px; border-radius: 8px;
@@ -413,14 +423,14 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.frame .play { position: absolute; left: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(252, 252, 249, 0.92); color: var(--ink); }
+.frame .play { position: absolute; left: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(252, 252, 249, 0.92); color: #1d2321; }
 .frame .play svg { width: 16px; height: 16px; fill: currentColor; margin-left: 2px; }
 /* InDesign's empty graphics frame: what a piece looks like until its artwork is added. */
 .frame.empty {
   background:
     linear-gradient(to top right, transparent calc(50% - 0.7px), rgba(242, 106, 27, 0.75) 50%, transparent calc(50% + 0.7px)),
     linear-gradient(to bottom right, transparent calc(50% - 0.7px), rgba(242, 106, 27, 0.75) 50%, transparent calc(50% + 0.7px)),
-    #f6f5f0;
+    var(--empty);
   box-shadow: inset 0 0 0 1.5px var(--fox);
 }
 .frame.empty .soon {
@@ -488,7 +498,7 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 .about-tools { grid-column: 1 / -1; }
 .about-tools h3 { margin-top: 0; }
 .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 18px 14px; }
-.chips li { background: #fff; padding: 5px 5px 0; box-shadow: 0 1px 2px rgba(20, 30, 26, 0.14), 0 8px 14px -8px rgba(20, 30, 26, 0.35); transition: transform 0.3s var(--ease); }
+.chips li { background: #fff; color: #1d2321; padding: 5px 5px 0; box-shadow: 0 1px 2px rgba(20, 30, 26, 0.14), 0 8px 14px -8px rgba(20, 30, 26, 0.35); transition: transform 0.3s var(--ease); }
 .chips li:nth-child(odd) { transform: rotate(-1.2deg); }
 .chips li:nth-child(even) { transform: rotate(1deg); }
 .chips li:hover { transform: rotate(0) translateY(-4px); }
@@ -497,7 +507,7 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 
 /* ---------------------------------------------------------------- contact */
 
-.postcard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); background: #fbfaf5; }
+.postcard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); background: var(--postcard); }
 .pc-lede { margin-top: 22px; max-width: 40ch; font-size: 19px; color: var(--ink-2); }
 .pc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .pc-socials { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 32px; }
@@ -523,7 +533,7 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 .postmark i:nth-of-type(1) { top: 42px; }
 .postmark i:nth-of-type(2) { top: 61px; }
 .postmark i:nth-of-type(3) { top: 80px; }
-.pc-lines p { min-height: 46px; padding: 12px 2px 4px; border-bottom: 1px solid #cfccc1; font: 30px/1 var(--hand); color: var(--pen); overflow-wrap: anywhere; }
+.pc-lines p { min-height: 46px; padding: 12px 2px 4px; border-bottom: 1px solid var(--hand-line); font: 30px/1 var(--hand); color: var(--pen); overflow-wrap: anywhere; }
 .pc-lines p:first-child { font: 500 14px/1 var(--font); color: var(--ink-3); border: 0; min-height: 0; }
 
 /* ----------------------------------------------------------------- footer */
@@ -557,8 +567,8 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
   position: relative; width: min(1280px, 100%); max-height: 94vh; display: grid; grid-template-columns: minmax(0, 1fr) 340px;
   background: var(--paper); color: var(--ink); box-shadow: var(--shadow-lift); animation: pop 0.35s var(--ease) both;
 }
-.viewer-media { overflow-y: auto; max-height: 94vh; background: #e9e8e2; display: grid; gap: 4px; align-content: start; }
-.viewer-media img, .viewer-media video { width: 100%; height: auto; max-height: 94vh; object-fit: contain; background: #e9e8e2; }
+.viewer-media { overflow-y: auto; max-height: 94vh; background: var(--media-bg); display: grid; gap: 4px; align-content: start; }
+.viewer-media img, .viewer-media video { width: 100%; height: auto; max-height: 94vh; object-fit: contain; background: var(--media-bg); }
 .viewer-media iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 .viewer-media .frame { margin: clamp(24px, 6vh, 64px) auto; width: min(78%, calc(70vh * var(--ar))); }
 .viewer-info { overflow-y: auto; max-height: 94vh; padding: 64px 32px 96px; display: flex; flex-direction: column; gap: 18px; }
@@ -617,7 +627,7 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 .cvx.wide .cvx-quick { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cvx-q {
   display: flex; align-items: flex-start; gap: 14px; text-align: left; padding: 15px 16px; border-radius: 8px;
-  border: 1.5px solid var(--rule); background: #fff; text-decoration: none; color: var(--ink);
+  border: 1.5px solid var(--rule); background: var(--card); text-decoration: none; color: var(--ink);
   transition: border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
 }
 .cvx-q:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(0, 0, 0, 0.5); }
@@ -644,13 +654,13 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 .cvx input[type="radio"], .cvx input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .cvx-cards { display: grid; gap: 8px; }
 .cvx-card { position: relative; display: block; }
-.cvx-card span { display: block; padding: 11px 14px; border-radius: 8px; cursor: pointer; border: 1.5px solid var(--rule); background: #fff; transition: border-color 0.2s; }
+.cvx-card span { display: block; padding: 11px 14px; border-radius: 8px; cursor: pointer; border: 1.5px solid var(--rule); background: var(--card); transition: border-color 0.2s; }
 .cvx-card b { font-size: 15px; font-weight: 600; }
 .cvx-card small { display: block; color: var(--ink-3); font-size: 13.5px; }
 .cvx-card:hover span { border-color: var(--ink-3); }
 .cvx-card input:checked + span { border-color: var(--ink); box-shadow: inset 4px 0 0 var(--fox); }
 .cvx-card input:focus-visible + span, .cvx-seg input:focus-visible + span, .cvx-check input:focus-visible + span::before { outline: 2px solid var(--fox); outline-offset: 2px; }
-.cvx-seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 8px; border: 1.5px solid var(--rule); background: #fff; width: max-content; max-width: 100%; }
+.cvx-seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 8px; border: 1.5px solid var(--rule); background: var(--card); width: max-content; max-width: 100%; }
 .cvx-seg label { position: relative; }
 .cvx-seg span { display: block; padding: 6px 14px; border-radius: 5px; font-size: 14.5px; color: var(--ink-2); cursor: pointer; }
 .cvx-seg input:checked + span { background: var(--ink); color: var(--paper); }
@@ -658,14 +668,14 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 .cvx-note { margin-top: 8px; color: var(--ink-3); font-size: 13.5px; }
 .cvx-check { display: flex; align-items: center; gap: 10px; padding: 5px 0; cursor: pointer; font-size: 15px; color: var(--ink-2); position: relative; }
 .cvx-check span { display: flex; align-items: center; gap: 10px; }
-.cvx-check span::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--ink-3); background: #fff; }
+.cvx-check span::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--ink-3); background: var(--card); }
 .cvx-check input:checked + span { color: var(--ink); }
 .cvx-check input:checked + span::before {
   border-color: var(--ink);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F26A1B' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 13px no-repeat, var(--ink);
 }
 .cvx-secs { display: grid; gap: 4px; }
-.cvx-secs li { display: flex; align-items: center; gap: 6px; padding: 2px 4px 2px 12px; border-radius: 8px; border: 1.5px solid var(--rule); background: #fff; }
+.cvx-secs li { display: flex; align-items: center; gap: 6px; padding: 2px 4px 2px 12px; border-radius: 8px; border: 1.5px solid var(--rule); background: var(--card); }
 .cvx-secs .cvx-check { flex: 1; min-width: 0; }
 .cvx-count { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 .cvx-mv { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; color: var(--ink-2); }
@@ -698,6 +708,49 @@ h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 
 @keyframes fade { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.985); } }
+
+/* ------------------------------------------------------------- dark mode */
+/* "Lights off": a darker mat, a desk lamp on the objects, black card stock for the sheets.
+   The objects on the desk keep their own colours; they're things, not interface. */
+
+:root[data-theme="dark"] {
+  --mat: #11281f;
+  --mat-2: #0b1c16;
+  --mat-3: #173a30;
+  --mat-line: rgba(205, 232, 220, 0.055);
+  --mat-line-2: rgba(205, 232, 220, 0.11);
+  --mat-ink: rgba(214, 236, 226, 0.52);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] :is(.sheet, .postcard, .viewer-box, .palette-box, .cvx-box) {
+  --paper: #1a1f1d;
+  --paper-2: #222826;
+  --rule: #343b38;
+  --ink: #edece5;
+  --ink-2: #bac0bb;
+  --ink-3: #8d9590;
+  --pen: #aab9ff;
+  --card: #232927;
+  --empty: #1e2321;
+  --postcard: #1c211f;
+  --hand-line: #3e4643;
+  --media-bg: #0f1312;
+}
+:root[data-theme="dark"] .stamp { --ink: #1d2321; --paper: #fcfcf9; }
+:root[data-theme="dark"] .postmark { color: rgba(237, 236, 229, 0.5); mix-blend-mode: screen; }
+:root[data-theme="dark"] .postmark i { filter: invert(1); opacity: 0.6; }
+:root[data-theme="dark"] .about-text em { background: linear-gradient(transparent 62%, rgba(242, 106, 27, 0.45) 62%); }
+:root[data-theme="dark"] .bar.scrolled { background: rgba(11, 28, 22, 0.86); }
+:root[data-theme="dark"] .frame { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 24px -12px rgba(0, 0, 0, 0.7); }
+:root[data-theme="dark"] .desk::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 62% at 46% 44%, rgba(255, 196, 128, 0.15), transparent 70%),
+    radial-gradient(ellipse 120% 100% at 46% 44%, transparent 45%, rgba(0, 0, 0, 0.5));
+}
+:root[data-theme="dark"] .item { --shadow: 0 1px 1px rgba(0, 0, 0, 0.35), 0 3px 6px rgba(0, 0, 0, 0.3), 0 10px 18px -4px rgba(0, 0, 0, 0.45), 0 26px 40px -12px rgba(0, 0, 0, 0.55); }
+/* A short cross-fade when someone flips the switch (main.js adds the class for 400ms). */
+:root.theme-fade body, :root.theme-fade :is(.sheet, .postcard, .bar, .frame, .chips li, .cvx-box, .palette-box, .viewer-box) { transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease; }
 
 /* ------------------------------------------------------------- responsive */
 

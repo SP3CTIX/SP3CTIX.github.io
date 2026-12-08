@@ -23,6 +23,7 @@ You can also edit `content.json` by hand. Text fields understand `**bold**`, `*h
 - Desk objects you can drag with a mouse, or press and hold on a phone. **Tidy the desk** puts them back.
 - Justified gallery with filters, a project viewer with keyboard arrows and deep links (`/#project-<id>`).
 - Quick menu: `Ctrl K`, `⌘ K` or `/`.
+- Dark mode ("lights off"): the moon button in the top bar or the quick menu. It follows the system setting until a visitor picks one, then remembers it.
 - CV download (the **CV** button or `/#cv`): Mohamad's own designed PDF, or a CV built from the page as an ATS-friendly PDF, a clean PDF, a desk-design PDF, Word (.docx) or text, with sections to tick and reorder. The PDF and .docx are written in the browser without libraries.
 - Responsive down to small phones, keyboard accessible, honours `prefers-reduced-motion`.
 

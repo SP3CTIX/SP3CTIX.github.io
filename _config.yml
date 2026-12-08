@@ -1,0 +1,3 @@
+# GitHub Pages runs its default Jekyll step, which only copies these files.
+# Repo docs, not pages: keep them off the published site.
+exclude: ["CLAUDE.md", "README.md"]

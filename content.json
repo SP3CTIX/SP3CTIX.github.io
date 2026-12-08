@@ -1,70 +1,504 @@
 {
-  "profile": {
-    "name": "SP3CTIX",
-    "kicker": "Independent graphic designer",
-    "headline": "DESIGN WITH",
-    "accent": "A WILD SIDE.",
-    "intro": "I’m Mohamad Shbaro, a freelance graphic designer in Lebanon working across print, photography and motion.",
-    "aboutTitle": "FROM ARTBOARD\nTO FINAL FRAME.",
-    "bio": "I’ve worked as a freelance graphic designer since 2019, with design roles at Upscale and Maliks. My practice ranges from posters and digital art to photography, video editing and motion graphics.",
+  "site": {
+    "name": "Mohamad Shbaro",
+    "brand": "SP3CTIX",
+    "github": "SP3CTIX",
+    "editors": [
+      "HyperJAK"
+    ],
+    "repo": "SP3CTIX.github.io",
     "email": "mohamadchbaro.0123@gmail.com",
-    "contactUrl": "https://www.instagram.com/itsmoment.lb/",
-    "contactLabel": "Photography on Instagram",
-    "skills": ["Photoshop", "Illustrator", "InDesign", "Premiere Pro", "After Effects", "Figma", "Adobe XD", "Procreate", "CapCut", "Photography", "Digital art"]
+    "location": "Aley, Lebanon",
+    "description": "Mohamad Shbaro is a freelance graphic designer in Lebanon. Posters, social media artboards, photography, video editing and digital art.",
+    "socials": [
+      {
+        "id": "ig-moment",
+        "label": "Instagram",
+        "handle": "@itsmoment.lb",
+        "url": "https://www.instagram.com/itsmoment.lb/"
+      },
+      {
+        "id": "ig-art",
+        "label": "Instagram",
+        "handle": "@itsartbymo",
+        "url": "https://www.instagram.com/itsartbymo/"
+      },
+      {
+        "id": "ig-keyaway",
+        "label": "Instagram",
+        "handle": "@itskeyaway",
+        "url": "https://www.instagram.com/itskeyaway/"
+      }
+    ],
+    "credit": "Fox photo by [Richard Dowling](https://unsplash.com/photos/a-close-up-of-a-red-fox-in-a-forest---T4ASspayU) on Unsplash."
+  },
+  "nav": {
+    "items": [
+      {
+        "id": "nav-work",
+        "label": "Work",
+        "target": "work"
+      },
+      {
+        "id": "nav-services",
+        "label": "Services",
+        "target": "services"
+      },
+      {
+        "id": "nav-about",
+        "label": "About",
+        "target": "about"
+      },
+      {
+        "id": "nav-contact",
+        "label": "Contact",
+        "target": "contact"
+      }
+    ]
+  },
+  "hero": {
+    "first": "Mohamad",
+    "last": "Shbaro",
+    "role": "Graphic designer",
+    "line": "Posters, artboards, photography and video, made in Aley, Lebanon.",
+    "since": "Freelancing since 2019",
+    "sticky": "Open for\nfreelance work!\nposters, socials,\nvideo edits",
+    "showSticky": true,
+    "polaroid": "assets/img/fox.webp",
+    "polaroidAlt": "A red fox in profile against a green forest",
+    "polaroidCaption": "favourite animal, obviously",
+    "hint": "psst… everything on this desk moves",
+    "swatches": [
+      {
+        "id": "sw-fox",
+        "name": "Fox orange",
+        "hex": "#F26A1B"
+      },
+      {
+        "id": "sw-mat",
+        "name": "Mat green",
+        "hex": "#1E4A3F"
+      },
+      {
+        "id": "sw-ink",
+        "name": "Ink",
+        "hex": "#1D2321"
+      }
+    ],
+    "film": [],
+    "tools": [
+      "Ps",
+      "Ai",
+      "Pr",
+      "Ae",
+      "Id"
+    ]
+  },
+  "work": {
+    "show": true,
+    "file": "selected-work.ai",
+    "title": "Selected work",
+    "intro": "A few pieces from client jobs and personal projects. Click any piece to see it larger.",
+    "filters": [
+      {
+        "id": "posters",
+        "label": "Posters"
+      },
+      {
+        "id": "artboards",
+        "label": "Social artboards"
+      },
+      {
+        "id": "photography",
+        "label": "Photography"
+      },
+      {
+        "id": "video",
+        "label": "Video"
+      },
+      {
+        "id": "digital-art",
+        "label": "Digital art"
+      }
+    ]
   },
   "projects": [
     {
-      "id": "after-hours",
-      "title": "After Hours",
-      "category": "Design",
-      "discipline": "Poster design / Art direction",
-      "study": true,
-      "description": "An editorial poster study for an imagined late-night music programme. Oversized lettering and concentric rings translate the feel of a record into a two-ink composition.",
-      "cover": "assets/images/after-hours.webp",
-      "alt": "Black and orange After Hours poster with oversized lettering and concentric rings",
+      "id": "poster-work",
+      "title": "Poster work",
+      "cats": [
+        "posters"
+      ],
+      "year": "",
+      "client": "",
+      "tools": [
+        "Photoshop",
+        "Illustrator"
+      ],
+      "ratio": "3:4",
+      "cover": "",
+      "alt": "",
+      "desc": "Poster design, from the first sketch to the print-ready file.",
       "media": [],
-      "link": ""
+      "link": "",
+      "linkLabel": "",
+      "placeholder": true
     },
     {
-      "id": "concrete-light",
-      "title": "Concrete Light",
-      "category": "Photography",
-      "discipline": "Photography / Image treatment",
-      "study": true,
-      "description": "A layout and tonal treatment study using an architectural photograph by Marc Cordeau. The strong crop makes the building’s lines and shadows the subject of the frame.",
-      "cover": "assets/images/concrete.webp",
-      "alt": "Black and white photograph of angular concrete architecture",
+      "id": "social-artboards",
+      "title": "Social media artboards",
+      "cats": [
+        "artboards"
+      ],
+      "year": "",
+      "client": "",
+      "tools": [
+        "Illustrator",
+        "Photoshop",
+        "Figma"
+      ],
+      "ratio": "1:1",
+      "cover": "",
+      "alt": "",
+      "desc": "Post and story sets built as artboards, so a whole campaign stays consistent.",
       "media": [],
-      "link": "https://unsplash.com/photos/geometric-concrete-structure-with-glass-windows-Z3MsCdxNJg4/",
-      "linkLabel": "Original photograph"
+      "link": "",
+      "linkLabel": "",
+      "placeholder": true
     },
     {
-      "id": "between-frames",
-      "title": "Between Frames",
-      "category": "Motion",
-      "discipline": "Motion / Title design",
-      "study": true,
-      "description": "A short title study built around a slow push into a still photograph. Type enters in two beats, letting the fog and the shifting scale carry the rhythm.",
-      "cover": "assets/images/between-frames.webp",
-      "alt": "Between Frames title over a blue-toned mountain landscape",
-      "media": [{"type":"video", "src":"assets/images/between-frames.mp4", "alt":"Silent title study with a slow push into a foggy mountainside and the words Between Frames"}],
-      "link": ""
+      "id": "photography",
+      "title": "Photography",
+      "cats": [
+        "photography"
+      ],
+      "year": "",
+      "client": "",
+      "tools": [
+        "Photography",
+        "Photoshop"
+      ],
+      "ratio": "3:2",
+      "cover": "",
+      "alt": "",
+      "desc": "Photographs shot and edited by me.",
+      "media": [],
+      "link": "",
+      "linkLabel": "",
+      "placeholder": true
+    },
+    {
+      "id": "video-edits",
+      "title": "Video edits",
+      "cats": [
+        "video"
+      ],
+      "year": "",
+      "client": "",
+      "tools": [
+        "Premiere Pro",
+        "After Effects",
+        "CapCut"
+      ],
+      "ratio": "16:9",
+      "cover": "",
+      "alt": "",
+      "desc": "Edits and motion pieces cut in Premiere Pro, After Effects and CapCut.",
+      "media": [],
+      "link": "",
+      "linkLabel": "",
+      "placeholder": true
+    },
+    {
+      "id": "digital-art",
+      "title": "Digital art",
+      "cats": [
+        "digital-art"
+      ],
+      "year": "",
+      "client": "",
+      "tools": [
+        "Procreate",
+        "Photoshop"
+      ],
+      "ratio": "4:5",
+      "cover": "",
+      "alt": "",
+      "desc": "Illustrations and digital paintings.",
+      "media": [],
+      "link": "",
+      "linkLabel": "",
+      "placeholder": true
+    },
+    {
+      "id": "photo-manipulation",
+      "title": "Photo manipulation",
+      "cats": [
+        "digital-art",
+        "posters"
+      ],
+      "year": "",
+      "client": "",
+      "tools": [
+        "Photoshop"
+      ],
+      "ratio": "3:4",
+      "cover": "",
+      "alt": "",
+      "desc": "Composites and retouching in Photoshop.",
+      "media": [],
+      "link": "",
+      "linkLabel": "",
+      "placeholder": true
     }
   ],
-  "cv": {
-    "name": "Mohamad Shbaro",
-    "headline": "Freelance Graphic Designer · Lebanon",
-    "file": "",
-    "experience": [
-      {"title":"Freelance Graphic Designer", "organization":"", "period":"2019 – Present", "description":"Independent graphic design practice spanning print, digital art, photography and video editing."},
-      {"title":"Graphic Design Intern", "organization":"Upscale, Baabda", "period":"May 2026 – June 2026", "description":""},
-      {"title":"Graphic Design & Services", "organization":"Maliks, Beirut", "period":"May 2022 – July 2022", "description":""},
-      {"title":"Sales Associate", "organization":"Impress / DarMaher, Beirut", "period":"Summers 2018 – 2021", "description":""}
+  "services": {
+    "show": true,
+    "file": "what-i-make.indd",
+    "title": "What I make",
+    "intro": "Most jobs mix two or three of these. Tell me what you need and I'll suggest the rest.",
+    "items": [
+      {
+        "id": "svc-posters",
+        "icon": "poster",
+        "title": "Posters and print",
+        "desc": "Event posters, flyers and printed pieces, prepared for the printer with bleed and the right colour mode.",
+        "tools": [
+          "Illustrator",
+          "Photoshop",
+          "InDesign"
+        ]
+      },
+      {
+        "id": "svc-social",
+        "icon": "artboard",
+        "title": "Social media artboards",
+        "desc": "Posts, stories and covers designed as a set, so your feed looks like one brand.",
+        "tools": [
+          "Illustrator",
+          "Figma",
+          "Photoshop"
+        ]
+      },
+      {
+        "id": "svc-photo",
+        "icon": "camera",
+        "title": "Photography",
+        "desc": "Shooting and editing, from products to people and places.",
+        "tools": [
+          "Photography",
+          "Photoshop"
+        ]
+      },
+      {
+        "id": "svc-video",
+        "icon": "film",
+        "title": "Video editing and motion",
+        "desc": "Reels, edits and animated titles cut to the beat.",
+        "tools": [
+          "Premiere Pro",
+          "After Effects",
+          "CapCut"
+        ]
+      },
+      {
+        "id": "svc-retouch",
+        "icon": "wand",
+        "title": "Retouching and manipulation",
+        "desc": "Clean-ups, composites and colour work on photos.",
+        "tools": [
+          "Photoshop"
+        ]
+      },
+      {
+        "id": "svc-art",
+        "icon": "pen",
+        "title": "Digital art",
+        "desc": "Illustration and digital painting, by hand on the tablet.",
+        "tools": [
+          "Procreate",
+          "Illustrator"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "show": true,
+    "file": "about-me.psd",
+    "title": "Hi, I'm Mo",
+    "paragraphs": [
+      "I'm a graphic designer from Aley, Lebanon. I've been freelancing since 2019 and I'm studying graphic design at Antonine University in Baabda.",
+      "Art and photography got me into design. These days I spend most of my time on posters, social media artboards and video edits, and I'm always trying out new tools and trends."
     ],
-    "education": [
-      {"title":"Graphic Design", "organization":"Antonine University, Baabda", "period":"January 2025 – Present", "description":""},
-      {"title":"Baccalaureate", "organization":"Sainte Famille, Wadi Shahrour", "period":"August 2021", "description":""}
+    "photo": "",
+    "photoAlt": "",
+    "careerTitle": "Experience and education",
+    "toolsTitle": "Tools I use",
+    "languagesTitle": "Languages"
+  },
+  "career": {
+    "items": [
+      {
+        "id": "job-freelance",
+        "role": "Freelance graphic designer",
+        "org": "Self-employed",
+        "when": "2019 – Present",
+        "current": true,
+        "education": false,
+        "desc": "Posters, social media artboards, photography and video edits for clients and my own projects."
+      },
+      {
+        "id": "job-upscale",
+        "role": "Graphic design intern",
+        "org": "Upscale, Baabda",
+        "when": "May – Jun 2026",
+        "current": false,
+        "education": false,
+        "desc": ""
+      },
+      {
+        "id": "job-maliks",
+        "role": "Graphic design and services",
+        "org": "Maliks, Beirut",
+        "when": "May – Jul 2022",
+        "current": false,
+        "education": false,
+        "desc": ""
+      },
+      {
+        "id": "job-impress",
+        "role": "Salesman",
+        "org": "Impress / DarMaher, Beirut",
+        "when": "Summers 2018 – 2021",
+        "current": false,
+        "education": false,
+        "desc": ""
+      },
+      {
+        "id": "edu-antonine",
+        "role": "Graphic Design",
+        "org": "Antonine University, Baabda",
+        "when": "Jan 2025 – Present",
+        "current": true,
+        "education": true,
+        "desc": ""
+      },
+      {
+        "id": "edu-bac",
+        "role": "Baccalaureate",
+        "org": "Sainte Famille, Wadi Shahrour",
+        "when": "Aug 2021",
+        "current": false,
+        "education": true,
+        "desc": ""
+      }
+    ]
+  },
+  "tools": {
+    "show": true,
+    "items": [
+      {
+        "id": "t-ps",
+        "code": "Ps",
+        "name": "Photoshop",
+        "color": "#1E4A3F"
+      },
+      {
+        "id": "t-ai",
+        "code": "Ai",
+        "name": "Illustrator",
+        "color": "#F26A1B"
+      },
+      {
+        "id": "t-pr",
+        "code": "Pr",
+        "name": "Premiere Pro",
+        "color": "#3B3561"
+      },
+      {
+        "id": "t-ae",
+        "code": "Ae",
+        "name": "After Effects",
+        "color": "#6E5BA8"
+      },
+      {
+        "id": "t-id",
+        "code": "Id",
+        "name": "InDesign",
+        "color": "#C2344D"
+      },
+      {
+        "id": "t-xd",
+        "code": "Xd",
+        "name": "Adobe XD",
+        "color": "#D9579B"
+      },
+      {
+        "id": "t-fg",
+        "code": "Fg",
+        "name": "Figma",
+        "color": "#2F7D5B"
+      },
+      {
+        "id": "t-pc",
+        "code": "Pc",
+        "name": "Procreate",
+        "color": "#1D2321"
+      },
+      {
+        "id": "t-cc",
+        "code": "Cc",
+        "name": "CapCut",
+        "color": "#4A5A55"
+      }
+    ]
+  },
+  "languages": [
+    {
+      "id": "lang-ar",
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "id": "lang-en",
+      "name": "English",
+      "level": "Proficient"
+    },
+    {
+      "id": "lang-fr",
+      "name": "French",
+      "level": "Basics"
+    }
+  ],
+  "contact": {
+    "show": true,
+    "file": "contact.pdf",
+    "title": "Got a project?",
+    "lede": "Send me a few lines about what you need and when you need it. I'll reply by email.",
+    "postmark": "ALEY  LEBANON"
+  },
+  "export": {
+    "show": true,
+    "label": "CV",
+    "title": "Download my CV",
+    "intro": "Take the version I designed, or build one from this page with the sections you need.",
+    "original": "assets/cv/Mohamad-Shbaro-CV.pdf",
+    "originalLabel": "My designed CV",
+    "headline": "Graphic Designer",
+    "location": "Aley, Lebanon",
+    "phone": "+961 76 883 568",
+    "website": "",
+    "summary": "",
+    "fileName": "Mohamad-Shbaro-CV",
+    "style": "pro",
+    "page": "a4",
+    "sections": [
+      "summary",
+      "experience",
+      "education",
+      "skills",
+      "languages"
     ],
-    "languages": ["Arabic (native)", "English (proficient)", "French (basic)"]
+    "projects": []
   }
 }

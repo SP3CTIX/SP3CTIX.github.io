@@ -24,6 +24,10 @@ All copy lives in `content.json`; `index.html` is a skeleton that `main.js` fill
 | `assets/css/admin.css` | Editor styles |
 | `404.html` | Self-contained not-found page (absolute `/assets/...` paths: this is a user site served at the root) |
 
+## Branches
+
+The editor works on one branch: the one typed in the sign-in form's Branch field, or, when that's empty, the default branch if its `content.json` has this site's shape (`isThisSite()`: `hero`, `work`, `projects`, no old `profile`/`cv`), otherwise the first branch that has it. A yellow "Branch:" chip in the top bar shows when it isn't the default branch. Uploads and Publish go to that branch. A saved draft only counts on the branch it was made on (`mo-portfolio-draft-branch`).
+
 ## Uploads
 
 `uploadFile()` in admin.js commits a file to `assets/uploads/` (CV PDFs to `assets/cv/`) right away through the Contents API. JPG/PNG/WebP are resized to 2400 px and converted to WebP when that's smaller; GIFs are kept as they are; SVG is refused. Limit 25 MB per file: long videos belong on YouTube or Vimeo (the viewer embeds both). Until Pages deploys, the preview shows the local copy: admin.js keeps `path → blob:` URLs in sessionStorage `mo-preview-media`, and main.js reads it in `?draft` mode. A cover upload sets the project's `ratio` from the file.

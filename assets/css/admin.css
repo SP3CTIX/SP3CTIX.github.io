@@ -225,3 +225,10 @@ input[type="color"] { width: 46px; height: 40px; padding: 3px; border-radius: 8p
   .media { grid-template-columns: 72px minmax(0, 1fr); }
   .thumb { width: 72px; height: 72px; }
 }
+
+/* ---------- Branch ---------- */
+
+.branch-chip { padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--on-mat); background: rgba(255, 255, 255, 0.1); white-space: nowrap; }
+.branch-chip.warn { background: #ffdf5e; color: var(--text); cursor: help; }
+.field .optional { font-style: normal; font-weight: 400; color: var(--dim); margin-left: 4px; }
+@media (max-width: 720px) { .branch-chip { display: none; } }

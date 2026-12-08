@@ -13,6 +13,8 @@
   const MEDIA_KEY = "mo-preview-media"; // path -> blob: URL, so the preview shows fresh uploads
   const TOKEN_KEY = "mo-admin-token";
   const REPO_KEY = "mo-admin-repo";
+  const BRANCH_KEY = "mo-admin-branch"; // only set when you type a branch yourself
+  const DRAFT_BRANCH_KEY = "mo-portfolio-draft-branch"; // which branch the saved draft belongs to
   const MAX_MB = 25;
 
   const ICONS = [["poster", "Poster"], ["artboard", "Artboards"], ["camera", "Camera"], ["film", "Film"], ["wand", "Magic wand"], ["pen", "Pen tool"], ["type", "Type"], ["brand", "Badge"]];
@@ -24,6 +26,7 @@
   let token = null;
   let repo = null; // "owner/name"
   let branch = "main";
+  let defaultBranch = "main";
   let user = null;
   let doc = null; // the content being edited
   let baseStr = ""; // JSON of the last published version
@@ -125,6 +128,7 @@
     } catch {}
     const guess = pub && pub.site ? `${pub.site.github}/${pub.site.repo}` : "";
     $("#repo-input").value = localStorage.getItem(REPO_KEY) || guess;
+    $("#branch-input").value = localStorage.getItem(BRANCH_KEY) || "";
     const name = (pub && pub.site && pub.site.repo) || "";
     $("#token-link").href =
       "https://github.com/settings/personal-access-tokens/new?name=" + encodeURIComponent("Portfolio editor") + "&description=" + encodeURIComponent("Edits " + name) + "&expires_in=365&contents=write";
@@ -171,6 +175,8 @@
       await signIn();
       ($("#remember").checked ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
       localStorage.setItem(REPO_KEY, repo);
+      const typed = $("#branch-input").value.trim();
+      typed ? localStorage.setItem(BRANCH_KEY, typed) : localStorage.removeItem(BRANCH_KEY);
       $("#token-input").value = "";
     } catch (err) {
       token = null;
@@ -195,24 +201,57 @@
       throw new Error(err.status === 404 ? `Can't see ${repo}. Check the name and that the token has access to it.` : err.message);
     }
     if (!r.permissions || !r.permissions.push) throw new Error(`@${user.login} can't write to ${repo}.`);
-    branch = r.default_branch;
+    defaultBranch = r.default_branch;
     repo = r.full_name;
-    await loadRemote();
+    const typed = $("#branch-input").value.trim();
+    branch = typed || defaultBranch;
+    await loadRemote(!typed);
     const allowed = [doc.site.github, ...(doc.site.editors || [])].filter(Boolean).map((x) => String(x).toLowerCase());
     if (allowed.length && !allowed.includes(user.login.toLowerCase()))
       throw new Error(`This editor accepts ${allowed.map((x) => "@" + x).join(" and ")}. You're signed in as @${user.login}.`);
     showEditor();
   }
 
-  async function loadRemote() {
-    let f;
+  // This editor's content shape. An older site (like the first SP3CTIX draft, with profile/cv)
+  // can't be edited here: its fields would silently show up empty.
+  const isThisSite = (c) => !!c && typeof c === "object" && !!c.hero && !!c.work && Array.isArray(c.projects) && !c.profile && !c.cv;
+
+  async function readContent(ref) {
     try {
-      f = await api(`/repos/${repo}/contents/content.json?ref=${encodeURIComponent(branch)}`);
+      const f = await api(`/repos/${repo}/contents/content.json?ref=${encodeURIComponent(ref)}`);
+      return { sha: f.sha, data: JSON.parse(b64dec(f.content)) };
     } catch (err) {
-      throw new Error(err.status === 404 ? `${repo} has no content.json on ${branch}.` : err.message);
+      if (err.status === 404) return null;
+      throw err;
+    }
+  }
+
+  // With no branch typed in, use the default branch if it has this site; otherwise look for the
+  // branch that does (the redesign lives on its own branch until it's merged).
+  async function loadRemote(autoPick) {
+    let f = await readContent(branch);
+    if (!isThisSite(f && f.data)) {
+      if (!autoPick) {
+        throw new Error(
+          f ? `content.json on “${branch}” is from an older version of the site, so this editor can't read it. Clear the Branch field, or type the branch with the new site.`
+            : `${repo} has no branch “${branch}”, or it has no content.json. Check the Branch field, or leave it empty.`
+        );
+      }
+      let found = null;
+      const list = await api(`/repos/${repo}/branches?per_page=100`).catch(() => []);
+      for (const b of list.map((x) => x.name).filter((n) => n !== branch).slice(0, 20)) {
+        const c = await readContent(b).catch(() => null);
+        if (isThisSite(c && c.data)) {
+          found = { name: b, c };
+          break;
+        }
+      }
+      if (!found) throw new Error(`No branch of ${repo} has a content.json this editor can read. Type the branch with the new site in “Branch”.`);
+      branch = found.name;
+      f = found.c;
     }
     sha = f.sha;
-    const remote = migrate(JSON.parse(b64dec(f.content)));
+    const remote = migrate(f.data);
     baseStr = JSON.stringify(remote);
     doc = remote;
   }
@@ -230,11 +269,18 @@
     $("#app").hidden = false;
     $("#me-avatar").src = user.avatar_url;
     $("#me-avatar").title = "@" + user.login;
+    const chip = $("#branch-chip");
+    chip.textContent = "Branch: " + branch;
+    chip.classList.toggle("warn", branch !== defaultBranch);
+    chip.title = branch === defaultBranch ? "Publishing updates the live site." : `The live site is built from “${defaultBranch}”. Publishing here updates “${branch}” only, until it's merged.`;
+    // A draft only counts if it was made on this branch and has this site's shape.
     let draftStr = null;
     try {
-      const draft = localStorage.getItem(DRAFT_KEY);
-      draftStr = draft ? JSON.stringify(migrate(JSON.parse(draft))) : null;
+      const raw = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+      const sameBranch = (localStorage.getItem(DRAFT_BRANCH_KEY) || branch) === branch;
+      draftStr = raw && sameBranch && isThisSite(raw) ? JSON.stringify(migrate(raw)) : null;
     } catch {}
+    localStorage.setItem(DRAFT_BRANCH_KEY, branch);
     if (draftStr && draftStr !== baseStr) $("#draft-banner").hidden = false;
     else localStorage.setItem(DRAFT_KEY, baseStr);
     render();
@@ -305,7 +351,7 @@
       sha = res.content.sha;
       baseStr = JSON.stringify(doc);
       localStorage.setItem(DRAFT_KEY, baseStr);
-      toast("Published. The live site updates in about a minute.");
+      toast(branch === defaultBranch ? "Published. The live site updates in about a minute." : `Published to “${branch}”. The live site shows “${defaultBranch}” until this branch is merged.`);
     } catch (err) {
       if (err.status === 409 || err.status === 422)
         toast("content.json changed on GitHub since you opened the editor. Your edits are kept as a draft: reload the page and restore them.", true);
@@ -566,20 +612,20 @@
       });
       box.append(input);
     };
-    const add = () => {
+    const add = (keepFocus = true) => {
       const parts = input.value.split(",").map((s) => s.trim()).filter(Boolean);
       if (!parts.length) return;
       arr.push(...parts);
       input.value = "";
       draw();
       changed();
-      input.focus();
+      if (keepFocus) input.focus(); // not after a blur: that would trap Tab in the field
     };
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") (e.preventDefault(), add());
       else if (e.key === "Backspace" && !input.value && arr.length) (arr.pop(), draw(), changed(), input.focus());
     });
-    input.addEventListener("blur", add);
+    input.addEventListener("blur", () => add(false));
     draw();
     return h("div", { class: "field" }, h("span", {}, label), box, o.hint ? h("small", { html: o.hint }) : null);
   }
@@ -929,6 +975,15 @@
     d.export = Object.assign(
       { show: true, label: "CV", title: "Download my CV", intro: "", original: "", originalLabel: "My designed CV", headline: "", location: "", phone: "", website: "", summary: "", fileName: "", style: "pro", page: "a4", sections: ["summary", "experience", "education", "skills", "languages"], projects: [] },
       d.export
+    );
+    // Every list item needs an id: the editor and the preview find items by it.
+    const seen = new Set();
+    [d.projects, d.services.items, d.career.items, d.tools.items, d.languages, d.site.socials, d.hero.swatches, d.nav.items].forEach((arr) =>
+      (arr || []).forEach((it) => {
+        if (!it || typeof it !== "object") return;
+        if (!it.id || seen.has(it.id)) it.id = uid(it.title || it.name || it.role || it.label || it.handle);
+        seen.add(it.id);
+      })
     );
     return d;
   }

@@ -27,6 +27,11 @@
         <input id="repo-input" type="text" placeholder="SP3CTIX/SP3CTIX.github.io" required spellcheck="false">
       </label>
       <label class="field">
+        <span>Branch <em class="optional">optional</em></span>
+        <input id="branch-input" type="text" placeholder="Leave empty to find it for me" spellcheck="false">
+        <small>Empty uses the branch the live site is built from, or the branch that has this version of the site.</small>
+      </label>
+      <label class="field">
         <span>GitHub token</span>
         <input id="token-input" type="password" placeholder="github_pat_…" required spellcheck="false">
         <small>Make a <a id="token-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
@@ -46,6 +51,7 @@
         <img id="me-avatar" src="assets/img/favicon.svg" alt="" width="28" height="28">
         <span>Portfolio editor</span>
       </a>
+      <span class="branch-chip" id="branch-chip"></span>
       <span class="status" id="status">All changes published</span>
       <div class="bar-actions">
         <div class="seg" role="group" aria-label="Preview size">

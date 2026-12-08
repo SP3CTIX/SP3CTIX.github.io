@@ -3,35 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Studio Admin — SP3CTIX</title>
-  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/admin.css">
-  <script src="assets/js/admin.js" defer></script>
+  <title>Edit portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#173c33">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300..800&display=swap">
+  <link rel="stylesheet" href="assets/css/admin.css">
 </head>
-<body class="admin">
-  <header class="mast"><div class="wrap admin-header"><a class="brand" href="./"><img src="assets/images/mark.svg" width="31" height="31" alt="">SP3CTIX</a><a href="./">View portfolio ↗</a></div></header>
-  <main class="wrap studio">
-    <h1>STUDIO ADMIN<span>.</span></h1>
-    <details class="session" id="session">
-      <summary id="connection">Connect to GitHub to publish</summary>
-      <form id="connect">
-        <label>GitHub token <input name="token" type="password" autocomplete="off" required></label>
-        <button type="submit" class="button button-ink">Connect</button>
-      </form>
-      <p>Use a token with Contents read and write access to <strong>SP3CTIX/SP3CTIX.github.io</strong>. The token stays in this tab until you disconnect or close it.</p>
-      <button type="button" class="text-button" id="disconnect" hidden>Disconnect</button>
-    </details>
-    <div class="action-bar"><p id="status" role="status">Loading portfolio…</p><div><button id="export" type="button" class="admin-button" disabled>Export draft</button><button id="reset" type="button" class="admin-button" disabled>Reset draft</button><button id="publish" type="button" class="button button-ink" disabled>Publish to main</button></div></div>
-    <div class="admin-layout">
-      <fieldset class="editor" id="editor" disabled aria-label="Portfolio editor">
-        <details open><summary>Projects</summary><p class="hint">Add covers, galleries and MP4 clips. For hosted work, add an external project or reel link.</p><div id="project-fields"></div><button type="button" class="admin-button" id="add-project">+ Add project</button></details>
-        <details><summary>Profile &amp; contact</summary><div class="fields" id="profile-fields"></div></details>
-        <details><summary>CV, experience &amp; education</summary><div class="fields" id="cv-fields"></div><div id="career-fields"></div></details>
-      </fieldset>
-      <section class="preview" aria-label="Live preview"><h2>LIVE PREVIEW</h2><iframe id="preview" title="Live portfolio preview"></iframe></section>
-    </div>
+<body>
+  <!-- ============================== SIGN IN ============================== -->
+  <main id="login" class="login" hidden>
+    <form class="login-box" id="login-form" autocomplete="off">
+      <img class="login-mark" src="assets/img/favicon.svg" alt="" width="56" height="56">
+      <h1>Edit your portfolio</h1>
+      <p class="muted">
+        GitHub Pages has no server, so this editor signs in with a GitHub token. It saves by committing
+        <code>content.json</code> and your uploads to the repo. GitHub checks the token, so only an account that can push to the repo can publish.
+      </p>
+      <label class="field">
+        <span>Repository</span>
+        <input id="repo-input" type="text" placeholder="SP3CTIX/SP3CTIX.github.io" required spellcheck="false">
+      </label>
+      <label class="field">
+        <span>Branch <em class="optional">optional</em></span>
+        <input id="branch-input" type="text" placeholder="Leave empty to find it for me" spellcheck="false">
+        <small>Empty uses the branch the live site is built from, or the branch that has this version of the site.</small>
+      </label>
+      <label class="field">
+        <span>GitHub token</span>
+        <input id="token-input" type="password" placeholder="github_pat_…" required spellcheck="false">
+        <small>Make a <a id="token-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
+          with repository access to <b>only this repo</b> and the permission <b>Contents: Read and write</b>. Nothing else.</small>
+      </label>
+      <label class="check"><input id="remember" type="checkbox" checked><span>Keep me signed in on this device</span></label>
+      <p class="error" id="login-error" hidden></p>
+      <button class="btn primary wide" type="submit" id="login-btn">Sign in</button>
+      <a class="muted small" href="./">Back to the site</a>
+    </form>
   </main>
+
+  <!-- ============================== EDITOR ============================== -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="./" target="_blank" rel="noopener" title="Open the live site">
+        <img id="me-avatar" src="assets/img/favicon.svg" alt="" width="28" height="28">
+        <span>Portfolio editor</span>
+      </a>
+      <span class="branch-chip" id="branch-chip"></span>
+      <span class="status" id="status">All changes published</span>
+      <div class="bar-actions">
+        <div class="seg" role="group" aria-label="Preview size">
+          <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-device="mobile" aria-pressed="false">Phone</button>
+          <button type="button" data-device="off" aria-pressed="false">Hide</button>
+        </div>
+        <button class="btn ghost" type="button" id="discard-btn" disabled>Discard</button>
+        <button class="btn primary" type="button" id="publish-btn" disabled>Publish</button>
+        <button class="btn ghost icon" type="button" id="signout-btn" title="Sign out" aria-label="Sign out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="banner" id="draft-banner" hidden>
+      <span>You have unpublished changes from last time.</span>
+      <button class="btn small primary" type="button" id="restore-btn">Restore them</button>
+      <button class="btn small ghost" type="button" id="drop-draft-btn">Throw them away</button>
+    </div>
+
+    <div class="layout" id="layout">
+      <aside class="side" id="side" aria-label="Sections"></aside>
+      <main class="editor" id="editor"></main>
+      <section class="preview" id="preview" aria-label="Live preview">
+        <div class="preview-frame-wrap"><iframe id="preview-frame" title="Preview of the site with your changes"></iframe></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/admin.js"></script>
 </body>
 </html>

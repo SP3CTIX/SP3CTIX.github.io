@@ -3,76 +3,241 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171613">
-  <meta name="description" content="Mohamad Shbaro, freelance graphic designer in Lebanon. Graphic design, photography and motion as SP3CTIX.">
-  <title>SP3CTIX — Design &amp; Image</title>
-  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/display-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/js/cv-export.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
+  <title>Mohamad Shbaro · Graphic designer</title>
+  <meta name="description" content="Mohamad Shbaro is a freelance graphic designer in Lebanon. Posters, social media artboards, photography, video editing and digital art.">
+  <meta name="theme-color" content="#1E4A3F">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohamad Shbaro · Graphic designer">
+  <meta property="og:description" content="Posters, artboards, photography and video, made in Aley, Lebanon.">
+  <meta property="og:url" content="https://sp3ctix.github.io/">
+  <meta property="og:image" content="https://sp3ctix.github.io/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..900;1,400..700&family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Apply the saved theme (or the system's) before the page paints. -->
+  <script>try{var t=localStorage.getItem("mo-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script src="assets/js/cv.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
+  <!-- Shared drawings: the fox mark and the paper grain. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="fox" viewBox="0 0 64 64">
+        <path style="fill:var(--f1,#F26A1B)" d="M5 3 24 17l8-2 8 2L59 3l-3 28-24 30L8 31Z"/>
+        <path style="fill:var(--f2,#C9500F)" d="m24 17 8-2 8 2-8 21Z"/>
+        <path style="fill:var(--f3,#1D2321)" d="m10 9 11 9-10 6Zm44 0-11 9 10 6Z"/>
+        <path style="fill:var(--f4,#FCFCF9)" d="m8 31 18 7 6 23Zm48 0-18 7-6 23Z"/>
+        <path style="fill:var(--f3,#1D2321)" d="M28 56h8l-4 5Zm-9-27 8 3-6 1Zm26 0-8 3 6 1Z"/>
+      </symbol>
+      <symbol id="fox-line" viewBox="0 0 64 64">
+        <path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M5 3 24 17l8-2 8 2L59 3l-3 28-24 30L8 31Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast" id="top">
-    <div class="wrap mast-inner">
-      <a class="brand" href="#top" aria-label="SP3CTIX home"><img src="assets/images/mark.svg" width="31" height="31" alt=""><span data-profile="name">SP3CTIX</span></a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-      <button class="button button-outline mast-cv" data-cv>Download CV <span aria-hidden="true">↓</span></button>
+
+  <header class="bar" id="bar">
+    <a class="brand" href="#home" aria-label="Back to the top">
+      <svg width="30" height="30" aria-hidden="true"><use href="#fox"/></svg>
+      <span class="brand-name" id="brand-name">SP3CTIX</span>
+    </a>
+    <nav class="bar-nav" id="bar-nav" aria-label="Sections"></nav>
+    <div class="bar-tools">
+      <button class="bar-theme" type="button" id="theme-btn" aria-pressed="false" aria-label="Dark mode" title="Turn the lights off">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+      </button>
+      <button class="bar-k" type="button" data-open-palette aria-label="Open the quick menu" title="Quick menu (Ctrl K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <a class="bar-cv" id="bar-cv" href="#cv">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <span id="bar-cv-label">CV</span>
+      </a>
     </div>
   </header>
+
   <main id="main">
-    <section class="intro" aria-labelledby="hero-title">
-      <div class="wrap intro-layout">
-        <div class="intro-copy">
-          <p class="eyebrow"><span class="signal" aria-hidden="true"></span><span data-profile="kicker">Independent graphic designer</span></p>
-          <h1 id="hero-title"><span data-profile="headline">DESIGN WITH</span><em data-profile="accent">A WILD SIDE.</em></h1>
-          <p class="intro-description" data-profile="intro">I’m Mohamad Shbaro, a freelance graphic designer in Lebanon working across print, photography and motion.</p>
-          <a class="button button-orange" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+    <!-- ======================= THE DESK ======================= -->
+    <section class="desk" id="home" aria-labelledby="hero-name">
+      <div class="desk-ruler" aria-hidden="true"></div>
+      <div class="desk-angles" aria-hidden="true"></div>
+
+      <article class="item poster" data-item="poster">
+        <span class="tape tape-tl" aria-hidden="true"></span>
+        <span class="tape tape-br" aria-hidden="true"></span>
+        <div class="poster-sheet">
+          <div class="poster-top">
+            <span id="hero-role">Graphic designer</span>
+            <span id="hero-place">Aley, Lebanon</span>
+          </div>
+          <h1 class="poster-name" id="hero-name"><span id="hero-first">Mohamad</span> <span id="hero-last">Shbaro</span></h1>
+          <svg class="poster-fox" aria-hidden="true"><use href="#fox"/></svg>
+          <div class="poster-foot">
+            <p id="hero-line">Posters, artboards, photography and video, made in Aley, Lebanon.</p>
+            <p class="poster-since" id="hero-since">Freelancing since 2019</p>
+          </div>
+          <div class="poster-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
         </div>
-        <div class="pinboard" aria-hidden="true">
-          <div class="board-grid"></div>
-          <div class="color-print"><img src="assets/images/mark.svg" alt=""><span>SP3CTIX<br>DESIGN &amp; IMAGE</span></div>
-          <figure class="fox-print"><img src="assets/images/fox.webp" width="1040" height="800" fetchpriority="high" alt=""><figcaption><span>VISUAL FIELD NOTES</span><span>VULPES VULPES</span></figcaption></figure>
-          <div class="grid-note"><span>FORM.<br>COLOUR.<br>INSTINCT.</span><b>✳</b></div>
-          <div class="swatches"><i></i><i></i><i></i><i></i></div>
+      </article>
+
+      <figure class="item polaroid" data-item="polaroid">
+        <div class="polaroid-photo"><img id="hero-polaroid" src="assets/img/fox.webp" alt="A red fox in profile against a green forest" width="1040" height="800" fetchpriority="high" draggable="false"></div>
+        <figcaption id="hero-polaroid-cap">favourite animal, obviously</figcaption>
+      </figure>
+
+      <div class="item sticky" data-item="sticky">
+        <p id="hero-sticky">Open for freelance work!</p>
+      </div>
+
+      <div class="item swatches" data-item="swatches" id="hero-swatches" aria-hidden="true"></div>
+
+      <div class="item card" data-item="card">
+        <button class="card-flip" type="button" aria-label="Flip the business card">
+          <span class="card-face card-front">
+            <svg aria-hidden="true"><use href="#fox"/></svg>
+            <b id="card-brand">SP3CTIX</b>
+          </span>
+          <span class="card-face card-back">
+            <b id="card-name">Mohamad Shbaro</b>
+            <span id="card-role">Graphic designer</span>
+            <span class="card-mail" id="card-mail">mohamadchbaro.0123@gmail.com</span>
+            <span id="card-place">Aley, Lebanon</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="item film" data-item="film" aria-hidden="true">
+        <div class="film-edge"><span>SP3CTIX 400</span><span>12</span><span>12A</span><span>13</span><span>13A</span><span>14</span></div>
+        <div class="film-frames" id="hero-film"><i></i><i></i><i></i><i></i></div>
+        <div class="film-edge"><span>13</span><span>▸ 14</span><span>SP3CTIX 400</span><span>15</span><span>▸ 16</span></div>
+      </div>
+
+      <div class="item pencil" data-item="pencil" aria-hidden="true"><i></i></div>
+
+      <p class="desk-hint" aria-hidden="true">
+        <span id="hero-hint">psst… everything on this desk moves</span>
+        <svg viewBox="0 0 120 60"><path d="M4 8c30 2 62 10 82 30M86 38l-3-14M86 38l-14-3"/></svg>
+      </p>
+      <button class="tidy" type="button" id="tidy" hidden>Tidy the desk</button>
+    </section>
+
+    <!-- ======================= WORK ======================= -->
+    <section class="board" id="work" aria-labelledby="work-title">
+      <p class="board-file" aria-hidden="true"><i class="ico ico-ai">Ai</i><span id="work-file">selected-work.ai</span></p>
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="work-title">Selected work</h2>
+          <p class="sheet-intro" id="work-intro"></p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Show work by type"></div>
+        <div class="gallery" id="gallery" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ======================= SERVICES ======================= -->
+    <section class="board" id="services" aria-labelledby="services-title">
+      <p class="board-file" aria-hidden="true"><i class="ico ico-id">Id</i><span id="services-file">what-i-make.indd</span></p>
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="services-title">What I make</h2>
+          <p class="sheet-intro" id="services-intro"></p>
+        </div>
+        <ul class="services" id="services-list"></ul>
+      </div>
+    </section>
+
+    <!-- ======================= ABOUT ======================= -->
+    <section class="board" id="about" aria-labelledby="about-title">
+      <p class="board-file" aria-hidden="true"><i class="ico ico-ps">Ps</i><span id="about-file">about-me.psd</span></p>
+      <div class="sheet about">
+        <div class="about-main">
+          <h2 id="about-title">Hi, I'm Mo</h2>
+          <figure class="about-photo" id="about-photo" hidden><img alt="" id="about-img"></figure>
+          <div class="about-text" id="about-text"></div>
+          <h3 id="lang-title">Languages</h3>
+          <ul class="langs" id="langs"></ul>
+          <a class="btn btn-ink" href="#cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download my CV</span></a>
+        </div>
+        <div class="about-side">
+          <h3 id="career-title">Experience and education</h3>
+          <ol class="career" id="career"></ol>
+        </div>
+        <div class="about-tools" id="tools-wrap">
+          <h3 id="tools-title">Tools I use</h3>
+          <ul class="chips" id="tools"></ul>
         </div>
       </div>
     </section>
-    <div class="disciplines" aria-label="Disciplines"><div class="wrap"><span>Visual identity</span><b aria-hidden="true">✳</b><span>Poster design</span><b aria-hidden="true">✳</b><span>Photography</span><b aria-hidden="true">✳</b><span>Video editing</span></div></div>
-    <section id="work" class="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="work-head">
-          <div><p class="eyebrow">THE PINBOARD</p><h2 id="work-title">SELECTED WORK<span>.</span></h2></div>
-          <div id="filters" class="filters" role="group" aria-label="Filter projects"></div>
+
+    <!-- ======================= CONTACT ======================= -->
+    <section class="board" id="contact" aria-labelledby="contact-title">
+      <p class="board-file" aria-hidden="true"><i class="ico ico-pdf">Pdf</i><span id="contact-file">contact.pdf</span></p>
+      <div class="postcard">
+        <div class="pc-left">
+          <h2 id="contact-title">Got a project?</h2>
+          <p class="pc-lede" id="contact-lede"></p>
+          <div class="pc-actions">
+            <a class="btn btn-fox" id="mail-btn" href="mailto:"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Email me</span></a>
+            <button class="btn btn-line" type="button" id="copy-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy address</span></button>
+          </div>
+          <ul class="pc-socials" id="socials"></ul>
         </div>
-        <div id="projects" class="projects" aria-live="polite"><p>Loading projects…</p></div>
-        <a class="text-button work-link" id="work-link" hidden></a>
+        <div class="pc-right" aria-hidden="true">
+          <div class="stamp"><svg><use href="#fox"/></svg><span>LB</span></div>
+          <div class="postmark"><svg viewBox="0 0 120 120"><defs><path id="pm" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="34"/><text><textPath href="#pm" id="postmark-text">ALEY  LEBANON</textPath></text><text x="60" y="66" text-anchor="middle" class="pm-year" id="postmark-year">2026</text></svg><i></i><i></i><i></i></div>
+          <div class="pc-lines">
+            <p>To:</p>
+            <p id="pc-name">Mohamad Shbaro</p>
+            <p id="pc-mail">mohamadchbaro.0123@gmail.com</p>
+            <p id="pc-place">Aley, Lebanon</p>
+          </div>
+        </div>
       </div>
-    </section>
-    <section id="about" class="about" aria-labelledby="about-title">
-      <div class="wrap about-inner">
-        <div><p class="eyebrow">ABOUT THE DESIGNER</p><h2 id="about-title" data-profile="aboutTitle">FROM ARTBOARD<br>TO FINAL FRAME.</h2></div>
-        <div><p class="about-bio" data-profile="bio">I’m an independent graphic designer working across print, digital, photography and video. As a freelancer, I take projects from the first visual direction through to finished artwork.</p><ul id="skills" class="skills"></ul><button class="text-button" data-cv>Get my CV <span aria-hidden="true">↓</span></button></div>
-      </div>
-    </section>
-    <section id="contact" class="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner"><div><p class="eyebrow">FREELANCE &amp; COLLABORATIONS</p><h2 id="contact-title">LET’S MAKE<br>SOMETHING<span>.</span></h2></div><a id="contact-link" class="button button-ink" href="mailto:mohamadchbaro.0123@gmail.com">Email me <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><img src="assets/images/mark.svg" width="24" height="24" alt=""><span data-profile="name">SP3CTIX</span></a><div><a href="credits.html">Image credits</a><a href="admin.html">Admin</a><a href="#top">Back to top ↑</a></div></div></footer>
-  <dialog id="project-dialog" aria-labelledby="project-title"><button class="dialog-close" data-close aria-label="Close project">×</button><div id="project-detail"></div></dialog>
-  <dialog id="cv-dialog" class="cv-dialog" aria-labelledby="cv-title">
-    <button class="dialog-close" data-close aria-label="Close CV options">×</button>
-    <p class="eyebrow">RÉSUMÉ</p><h2 id="cv-title">DOWNLOAD CV<span>.</span></h2>
-    <p id="cv-description">Choose a format and the sections you want to include.</p>
-    <p id="official-cv" hidden><a class="button button-ink" download>Download original PDF ↓</a></p>
-    <form id="cv-form">
-      <fieldset><legend>Sections</legend><div id="cv-sections"></div></fieldset>
-      <label class="cv-format">Format <select name="format"><option value="pdf">PDF (.pdf)</option><option value="docx">Word (.docx)</option><option value="txt">Text (.txt)</option></select></label>
-      <button class="button button-ink" type="submit">Download <span aria-hidden="true">↓</span></button>
-      <p id="cv-status" role="status"></p>
-    </form>
-  </dialog>
+
+  <footer class="foot">
+    <p id="foot-copy">© Mohamad Shbaro</p>
+    <p class="foot-credit" id="foot-credit"></p>
+    <p class="foot-tools">
+      <button type="button" class="foot-k" data-open-palette><kbd>Ctrl K</kbd><span class="hint-key">quick menu</span><span class="hint-tap">Open menu</span></button>
+    </p>
+  </footer>
+
+  <!-- Project viewer -->
+  <div class="viewer" id="viewer" hidden>
+    <div class="viewer-box" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+      <button class="viewer-x" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="viewer-media" id="viewer-media"></div>
+      <aside class="viewer-info" id="viewer-info"></aside>
+      <div class="viewer-nav">
+        <button type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick menu (Ctrl K) -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Quick menu">
+      <div class="palette-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="palette-input" type="text" placeholder="Jump to a section, a project or a link" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="palette-list" id="palette-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
